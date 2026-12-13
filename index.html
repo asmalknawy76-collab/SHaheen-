@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الشاهين | الفخامة في أبسط صورها</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-light: #fbfbfd;
+            --bg-secondary: #f5f5f7;
+            --bg-dark: #000000;
+            --bg-dark-card: #1d1d1f;
+            --text-primary: #1d1d1f;
+            --text-secondary: #6e6e73;
+            --text-light: #f5f5f7;
+            --accent-gold: #b8860b;
+            --accent-gold-bright: #d4af37;
+            --btn-dark: #1d1d1f;
+            --btn-blue-apple: #0071e3;
+            --radius-lg: 28px;
+            --radius-md: 20px;
+            --transition: cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* شريط تنقل بأسلوب Apple الزجاجي */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 52px;
+            background: rgba(251, 251, 253, 0.78);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-container {
+            width: 100%;
+            max-width: 1024px;
+            padding: 0 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-gold-bright);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 32px;
+        }
+
+        nav a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            opacity: 0.8;
+            transition: opacity 0.3s var(--transition);
+        }
+
+        nav a:hover {
+            opacity: 1;
+        }
+
+        .nav-cta {
+            background: var(--text-primary);
+            color: #fff !important;
+            padding: 5px 14px;
+            border-radius: 980px;
+            font-size: 0.8rem !important;
+            font-weight: 600 !important;
+            opacity: 1 !important;
+            transition: transform 0.2s var(--transition), background 0.3s;
+        }
+
+        .nav-cta:hover {
+            background: #333336;
+            transform: scale(1.03);
+        }
+
+        /* قسم البطل Hero بأسلوب Apple */
+        .hero {
+            padding: 130px 22px 80px;
+            text-align: center;
+            background: var(--bg-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .eyebrow {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin-bottom: 8px;
+            letter-spacing: -0.01em;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 6vw, 4.8rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            color: var(--text-primary);
+            max-width: 820px;
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+            font-weight: 400;
+            color: var(--text-secondary);
+            max-width: 640px;
+            margin-bottom: 32px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 60px;
+        }
+
+        .btn-pill-dark {
+            background: var(--text-primary);
+            color: #ffffff;
+            padding: 12px 28px;
+            border-radius: 980px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s var(--transition);
+        }
+
+        .btn-pill-dark:hover {
+            background: #333336;
+            transform: translateY(-2px);
+        }
+
+        .btn-pill-outline {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid rgba(29, 29, 31, 0.3);
+            padding: 12px 28px;
+            border-radius: 980px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s var(--transition);
+        }
+
+        .btn-pill-outline:hover {
+            border-color: var(--text-primary);
+            background: rgba(0, 0, 0, 0.03);
+        }
+
+        .hero-showcase {
+            width: 100%;
+            max-width: 1120px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.12);
+            position: relative;
+        }
+
+        .hero-showcase img {
+            width: 100%;
+            height: 540px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.8s var(--transition);
+        }
+
+        .hero-showcase:hover img {
+            transform: scale(1.02);
+        }
+
+        /* القسم الداكن السينمائي (إصدار Pro / الفيديو) */
+        .dark-section {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            padding: 120px 22px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .dark-section .eyebrow {
+            color: var(--accent-gold-bright);
+        }
+
+        .dark-section h2 {
+            font-size: clamp(2.4rem, 5vw, 4rem);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            line-height: 1.15;
+            margin-bottom: 18px;
+            background: linear-gradient(180deg, #ffffff 0%, #a1a1a6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .dark-section p.lead {
+            font-size: 1.25rem;
+            color: #86868b;
+            max-width: 680px;
+            margin: 0 auto 50px;
+        }
+
+        .video-frame {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 30px 80px rgba(212, 175, 55, 0.12);
+            background: #0a0a0a;
+        }
+
+        .video-frame video {
+            width: 100%;
+            max-height: 600px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* مواصفات سريعة بأسلوب Apple */
+        .specs-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 60px;
+            text-align: right;
+        }
+
+        .spec-item {
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 20px;
+        }
+
+        .spec-item h4 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent-gold-bright);
+            margin-bottom: 4px;
+        }
+
+        .spec-item span {
+            font-size: 0.9rem;
+            color: #86868b;
+        }
+
+        /* قسم المنتجات (بطاقات واسعة نظيفة) */
+        .products-section {
+            padding: 120px 22px;
+            background: var(--bg-secondary);
+        }
+
+        .section-header {
+            max-width: 1120px;
+            margin: 0 auto 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            line-height: 1.15;
+        }
+
+        .section-header h2 span {
+            color: var(--text-secondary);
+            display: block;
+            font-weight: 700;
+        }
+
+        .apple-grid {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .apple-card {
+            background: #ffffff;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+            transition: transform 0.4s var(--transition), box-shadow 0.4s var(--transition);
+        }
+
+        .apple-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.09);
+        }
+
+        .card-media {
+            width: 100%;
+            height: 320px;
+            overflow: hidden;
+            background: #0a0a0a;
+        }
+
+        .card-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s var(--transition);
+        }
+
+        .apple-card:hover .card-media img {
+            transform: scale(1.04);
+        }
+
+        .card-body {
+            padding: 32px 28px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between;
+        }
+
+        .card-tag {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin-bottom: 6px;
+        }
+
+        .card-body h3 {
+            font-size: 1.55rem;
+            font-weight: 800;
+            letter-spacing: -0.015em;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .card-body p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 18px;
+            border-top: 1px solid rgba(0, 0, 0, 0.06);
+        }
+
+        .card-price {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .btn-buy-apple {
+            background: var(--btn-blue-apple);
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 980px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn-buy-apple:hover {
+            background: #0077ed;
+        }
+
+        /* قسم الخدمات Bento Grid بأسلوب Apple */
+        .services-section {
+            padding: 120px 22px;
+            background: var(--bg-light);
+        }
+
+        .bento-grid {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .bento-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: 44px 40px;
+            transition: transform 0.3s var(--transition);
+        }
+
+        .bento-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .bento-card.dark-bento {
+            background: var(--bg-dark-card);
+            color: #ffffff;
+        }
+
+        .bento-card.dark-bento p {
+            color: #a1a1a6;
+        }
+
+        .bento-icon {
+            font-size: 2.2rem;
+            margin-bottom: 18px;
+            display: inline-block;
+        }
+
+        .bento-card h3 {
+            font-size: 1.65rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            letter-spacing: -0.015em;
+        }
+
+        .bento-card p {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* التذييل البسيط النظيف بأسلوب Apple */
+        footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+            padding: 50px 22px 40px;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .footer-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            margin-bottom: 24px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 900px) {
+            .apple-grid {
+                grid-template-columns: 1fr;
+            }
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+            .specs-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            nav ul {
+                display: none;
+            }
+            .hero-showcase img {
+                height: 340px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الشريط العلوي -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="brand-logo">
+                <span class="brand-dot"></span>
+                الشاهين
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#overview">نظرة عامة</a></li>
+                    <li><a href="#film">الفيلم الإعلاني</a></li>
+                    <li><a href="#collection">المجموعة</a></li>
+                    <li><a href="#services">الخدمات</a></li>
+                </ul>
+            </nav>
+            <a href="#collection" class="nav-cta">اطلب الآن</a>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي Hero -->
+    <section id="overview" class="hero">
+        <div class="eyebrow">إصدار الشاهين الحصري</div>
+        <h1>قوة الحضور. بنقاء الطبيعة.</h1>
+        <p>توليفة عطرية صُممت بدقة متناهية لتجمع بين أصالة العود ودفء العنبر، في تجربة حسية تترك أثراً لا يُمحى.</p>
+        <div class="hero-actions">
+            <a href="#collection" class="btn-pill-dark">استكشف المجموعة</a>
+            <a href="#film" class="btn-pill-outline">شاهد الفيلم الإعلاني</a>
+        </div>
+        <div class="hero-showcase">
+            <img src="shahin-1.png" alt="الشاهين للعطور">
+        </div>
+    </section>
+
+    <!-- القسم السينمائي الداكن -->
+    <section id="film" class="dark-section">
+        <div class="container">
+            <div class="eyebrow">تصميم استثنائي</div>
+            <h2>صُنع ليدوم.</h2>
+            <p class="lead">من نقاء الزيوت العطرية المعتقة إلى انسيابية الزجاجة وتفاصيل التغليف المذهّب، كل عنصر في الشاهين يعكس التميز.</p>
+            
+            <div class="video-frame">
+                <video controls autoplay muted loop playsinline poster="shahin-1.png">
+                    <source src="promo-video.mp4" type="video/mp4">
+                    متصفحك لا يدعم تشغيل الفيديو.
+                </video>
+            </div>
+
+            <div class="specs-strip">
+                <div class="spec-item">
+                    <h4>+24 ساعة</h4>
+                    <span>ثبات استثنائي على الملابس</span>
+                </div>
+                <div class="spec-item">
+                    <h4>100%</h4>
+                    <span>زيوت عطرية طبيعية نقية</span>
+                </div>
+                <div class="spec-item">
+                    <h4>Extrait</h4>
+                    <span>تركيز عالٍ لأداء فائق</span>
+                </div>
+                <div class="spec-item">
+                    <h4>ملكي</h4>
+                    <span>تغليف فاخر جاهز للإهداء</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المنتجات -->
+    <section id="collection" class="products-section">
+        <div class="section-header">
+            <h2>
+                المجموعة.
+                <span>اختر العطر الذي يروي قصتك.</span>
+            </h2>
+        </div>
+
+        <div class="apple-grid">
+            <!-- منتج 1 -->
+            <div class="apple-card">
+                <div class="card-media">
+                    <img src="shahin-4.png" alt="نوار إليجانس">
+                </div>
+                <div class="card-body">
+                    <div>
+                        <div class="card-tag">إصدار المساء</div>
+                        <h3>نوار إليجانس</h3>
+                        <p>نفحات شرقية دافئة تمتزج مع الأخشاب الغامضة لتمنحك حضوراً واثقاً في الأمسيات الخاصة. (100 مل)</p>
+                    </div>
+                    <div class="card-bottom">
+                        <span class="card-price">45 د.أ</span>
+                        <a href="https://wa.me/962700000000?text=مرحباً، أرغب بطلب عطر نوار إليجانس" target="_blank" class="btn-buy-apple">شراء</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- منتج 2 -->
+            <div class="apple-card">
+                <div class="card-media">
+                    <img src="shahin-2.png" alt="طقم الشاهين الملكي">
+                </div>
+                <div class="card-body">
+                    <div>
+                        <div class="card-tag">الأكثر إهداءً</div>
+                        <h3>طقم الشاهين الملكي</h3>
+                        <p>تجربة متكاملة داخل علبة فاخرة مزخرفة بالذهب، صُممت لتكون الهدية الأرقى في المناسبات الرسمية.</p>
+                    </div>
+                    <div class="card-bottom">
+                        <span class="card-price">60 د.أ</span>
+                        <a href="https://wa.me/962700000000?text=مرحباً، أرغب بطلب طقم الشاهين الملكي" target="_blank" class="btn-buy-apple">شراء</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- منتج 3 -->
+            <div class="apple-card">
+                <div class="card-media">
+                    <img src="shahin-3.png" alt="شاهين عنبر وعود">
+                </div>
+                <div class="card-body">
+                    <div>
+                        <div class="card-tag">توليفة خاصة</div>
+                        <h3>شاهين عنبر وعود</h3>
+                        <p>تناغم مثالي بين العنبر الدافئ والعود المعتق مع لمسة بخورية هادئة تدوم طوال اليوم.</p>
+                    </div>
+                    <div class="card-bottom">
+                        <span class="card-price">50 د.أ</span>
+                        <a href="https://wa.me/962700000000?text=مرحباً، أرغب بطلب عطر شاهين عنبر وعود" target="_blank" class="btn-buy-apple">شراء</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الخدمات بأسلوب Bento Grid -->
+    <section id="services" class="services-section">
+        <div class="section-header">
+            <h2>
+                خدماتنا.
+                <span>تجربة مصممة لراحتك من البداية للنهاية.</span>
+            </h2>
+        </div>
+
+        <div class="bento-grid">
+            <div class="bento-card dark-bento">
+                <span class="bento-icon">✨</span>
+                <h3>تخصيص وتركيب العطور</h3>
+                <p>جلسات استشارية لمساعدتك في ابتكار توقيعك العطري الخاص بمزج أنقى النوتات الشرقية والغربية حسب ذوقك.</p>
+            </div>
+            <div class="bento-card">
+                <span class="bento-icon">🎁</span>
+                <h3>تغليف الهدايا الملكي</h3>
+                <p>تجهيز الهدايا بعلب فاخرة مع إمكانية طباعة بطاقة إهداء مخصصة تحمل اسم من تحب بأرقى الخطوط.</p>
+            </div>
+            <div class="bento-card">
+                <span class="bento-icon">🏢</span>
+                <h3>هدايا الشركات والمناسبات</h3>
+                <p>حلول متكاملة لتوزيعات الأعراس، المؤتمرات، وهدايا كبار الشخصيات بتصميم خاص للشعار والعبوة.</p>
+            </div>
+            <div class="bento-card dark-bento">
+                <span class="bento-icon">🚚</span>
+                <h3>توصيل سريع ومضمون</h3>
+                <p>شحن آمن وسريع لجميع المناطق مع تغليف يحفظ جودة العطر وثباته حتى لحظة وصوله إليك.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div class="brand-logo">
+                    <span class="brand-dot"></span>
+                    الشاهين للعطور
+                </div>
+                <div class="footer-links">
+                    <a href="https://wa.me/962700000000" target="_blank">واتساب</a>
+                    <a href="#" target="_blank">إنستغرام</a>
+                    <a href="#" target="_blank">فيسبوك</a>
+                </div>
+            </div>
+            <p>جميع الحقوق محفوظة © 2026 الشاهين للعطور. صُمم بعناية ليعكس الفخامة.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
